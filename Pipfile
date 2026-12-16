@@ -13,6 +13,9 @@ transformers = "*"
 gradio = "==6.33.0"
 torch = "*"
 sentence-transformers = "*"
+pypdf = "*"
+langchain = "*"
+langchain-text-splitters = "*"
 
 [dev-packages]
 
