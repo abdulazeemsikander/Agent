@@ -1,12 +1,11 @@
+import os
 import dotenv
 from langchain_groq import ChatGroq
-from langchain_core.messages import SystemMessage, AIMessage, HumanMessage
+from langchain_core.messages import SystemMessage, HumanMessage
 from langchain.agents import create_agent
 from langchain_tavily import TavilySearch
 
 dotenv.load_dotenv()
-
-search_tool = TavilySearch(max_results=1)
 
 
 def get_weather(city):
@@ -24,9 +23,15 @@ class Agent:
             SystemMessage(
                 'Answer the given questions, and use the provided tools whenever needed. provide concise answers.')
         ]
+        tools = [get_weather]
+        if os.getenv('TAVILY_API_KEY'):
+            tools.append(TavilySearch(max_results=1))
+        else:
+            print('TAVILY_API_KEY is not set; web search is disabled.')
+
         self.agent = create_agent(
             model=self.llm,
-            tools=[get_weather, search_tool]
+            tools=tools
         )
 
     def chat_loop(self):
