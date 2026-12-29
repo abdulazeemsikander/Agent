@@ -48,7 +48,7 @@ Keep your API key private. The `.env` file is ignored by Git; do not commit cred
 ### Start the chatbot
 
 ```bash
-pipenv run python 01-chatbot/chat_bot.py
+pipenv run python 01-Chatbot/chat_bot.py
 ```
 
 Ask a question when prompted. Enter `q`, `quit`, `exit`, `bye`, or `see you` to end the session.
